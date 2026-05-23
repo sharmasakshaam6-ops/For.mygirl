@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm So Sorry ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe3e3 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .heart {
+            color: #ff4d6d;
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: beat 1.2s infinite;
+        }
+
+        h1 {
+            color: #2b2b2b;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .love-letter {
+            background: #fff0f3;
+            border-left: 4px solid #ff4d6d;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            background-color: #ff2a55;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #666;
+            position: absolute;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Success Message styling */
+        .success-message {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="card">
+        <div class="heart">❤️</div>
+        <h1>I'm So Sorry, Beautiful</h1>
+        
+        <p>I am so incredibly sorry for falling asleep on you last night. I know it made you feel left out and upset, and the absolute last thing I ever want to do is make you feel lonely or unheard.</p>
+        
+        <div class="love-letter">
+            "Just a reminder of how much you mean to me: You are my entire world. My love for you grows deeper every single day, and even when I'm fast asleep, you're the best thing in my life. I hate that I hurt your feelings, and I want to make it up to you today."
+        </div>
+
+        <p>Can you find it in your heart to forgive your sleepy boyfriend?</p>
+
+        <div class="btn-container">
+            <button id="yesBtn" onclick="forgiven()">Yes, I forgive you</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div class="container success-message" id="success">
+        <div class="heart">💖</div>
+        <h1>Thank you!</h1>
+        <p>You have the most beautiful soul. I promise to buy you your favorite snacks/food today and give you all the cuddles and attention you deserve!</p>
+        <p><strong>I love you to the moon and back! 🌙✨</strong></p>
+    </div>
+
+    <script>
+        // Fun feature: The "No" button runs away when she tries to click it
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('card');
+            
+            // Get container boundaries to keep the button inside it safely
+            const padding = 20;
+            const maxX = container.clientWidth - noBtn.clientWidth - padding;
+            const maxY = container.clientHeight - noBtn.clientHeight - padding;
+            
+            // Generate random positions, keeping it centered around the button area
+            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding - (container.clientWidth / 2);
+            const randomY = Math.floor(Math.random() * 40) + 10; // limits vertical jumping
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function forgiven() {
+            document.getElementById('card').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
